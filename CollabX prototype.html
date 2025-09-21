@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CollabX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+        }
+        .main-content {
+            padding-top: 5rem;
+        }
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .nav-link.active {
+            color: white;
+            background-color: #0096c7;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <header class="fixed top-0 left-0 w-full bg-[#1a1a1a] shadow-lg z-50">
+        <nav class="container mx-auto p-4 flex justify-between items-center">
+            <div class="text-3xl font-bold flex items-center">
+                <span class="text-white">Collab</span>
+                <div class="relative inline-block">
+                    <span class="text-[#0096c7]">X</span>
+                    <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 text-xl">🎓</div>
+                </div>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="nav-link p-2 rounded-lg transition-colors active" data-page="home">Home</a>
+                <a href="#" class="nav-link p-2 rounded-lg transition-colors" data-page="mental-health">Mental Health</a>
+                <a href="#" class="nav-link p-2 rounded-lg transition-colors" data-page="learning">Learning</a>
+                <a href="#" class="nav-link p-2 rounded-lg transition-colors" data-page="internships">Internships</a>
+                <a href="#" class="nav-link p-2 rounded-lg transition-colors" data-page="earning">Earning</a>
+                <a href="#" class="nav-link p-2 rounded-lg transition-colors" data-page="events">Events</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="text-xl">🔔</button>
+                <button class="text-xl">✉️</button>
+                <button id="networking-btn" class="text-xl p-2 rounded-full border border-[#0096c7] hover:bg-[#0096c7] transition-colors" data-page="network">🤝</button>
+                <button id="profile-btn" class="text-xl p-2 rounded-full border border-[#0096c7] hover:bg-[#0096c7] transition-colors">👤</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content container mx-auto p-4 md:p-8">
+
+        <!-- Home Page -->
+        <section id="home-page" class="page-section active">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-8">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <h2 class="text-xl font-bold mb-4">Community Q&A</h2>
+                        <div class="mb-4">
+                            <input type="text" placeholder="Got a problem? Ask the community..." class="w-full p-3 rounded-lg bg-black border border-gray-700 text-sm">
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-black p-4 rounded-lg border border-gray-700">
+                                <h3 class="font-semibold text-white">"How do I optimize my Python code for speed?"</h3>
+                                <p class="text-sm text-gray-400 mt-1">Answered by: John Smith</p>
+                            </div>
+                            <div class="bg-black p-4 rounded-lg border border-gray-700">
+                                <h3 class="font-semibold text-white">"What's the best resource for learning React Hooks?"</h3>
+                                <p class="text-sm text-gray-400 mt-1">Answered by: Sarah Lee</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <h2 class="text-xl font-bold mb-4">Feed</h2>
+                        <div class="space-y-6">
+                            <div class="bg-black p-4 rounded-lg border border-gray-700">
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-gray-700"></div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Rajiv Mehta</h4>
+                                        <p class="text-xs text-gray-400">@rajiv_mehta</p>
+                                    </div>
+                                </div>
+                                <img src="https://placehold.co/800x600/1a1a1a/e0e0e0?text=Office+Life" alt="A photo of an office" class="w-full rounded-lg mb-4">
+                                <p class="text-sm text-white">Getting my first cup of coffee and ready to tackle some bugs this morning! #office #devlife</p>
+                                <div class="flex space-x-4 mt-4">
+                                    <button class="flex items-center space-x-1 text-sm text-gray-400 hover:text-[#0096c7]">
+                                        <span>❤️</span><span>12 Loves</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 text-sm text-gray-400 hover:text-[#0096c7]">
+                                        <span>💬</span><span>4 POV</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="bg-black p-4 rounded-lg border border-gray-700">
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-gray-700"></div>
+                                    <div>
+                                        <h4 class="font-semibold text-white">Anjali Sharma</h4>
+                                        <p class="text-xs text-gray-400">@anjali_sharma</p>
+                                    </div>
+                                </div>
+                                <img src="https://placehold.co/800x600/1a1a1a/e0e0e0?text=College+Feast" alt="A photo of a college event" class="w-full rounded-lg mb-4">
+                                <p class="text-sm text-white">Celebrating the end of a long exam week with my favorite people! 🎉 #college #students #feast</p>
+                                <div class="flex space-x-4 mt-4">
+                                    <button class="flex items-center space-x-1 text-sm text-gray-400 hover:text-[#0096c7]">
+                                        <span>❤️</span><span>25 Loves</span>
+                                    </button>
+                                    <button class="flex items-center space-x-1 text-sm text-gray-400 hover:text-[#0096c7]">
+                                        <span>💬</span><span>8 POV</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <h2 class="text-xl font-bold mb-4">Your Network</h2>
+                        <div class="space-y-4">
+                            <div class="bg-black p-4 rounded-lg flex items-center space-x-4 border border-gray-700">
+                                <span class="text-2xl">👨‍🎓</span>
+                                <div>
+                                    <h3 class="font-semibold text-white">John Smith</h3>
+                                    <p class="text-sm text-gray-400">Web Dev | Final Year</p>
+                                </div>
+                            </div>
+                            <div class="bg-black p-4 rounded-lg flex items-center space-x-4 border border-gray-700">
+                                <span class="text-2xl">👩‍💻</span>
+                                <div>
+                                    <h3 class="font-semibold text-white">Sarah Lee</h3>
+                                    <p class="text-sm text-gray-400">AI/ML | Alumni</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <h2 class="text-xl font-bold mb-4">Upcoming Events</h2>
+                        <div class="space-y-4">
+                            <div class="bg-black p-4 rounded-lg border border-gray-700">
+                                <h3 class="font-semibold text-white">Masterclass: Building Your Personal Brand</h3>
+                                <p class="text-sm text-gray-400 mt-1">with Ms. Tanya Singh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mental Health Page -->
+        <section id="mental-health-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <h2 class="text-3xl font-bold mb-6">Mental Health & Wellness</h2>
+                <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-white mb-4">Your Mental Health Meter</h3>
+                    <div class="relative pt-1">
+                        <div class="overflow-hidden h-4 mb-4 text-xs flex rounded-full bg-gray-800">
+                            <div style="width: 75%" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-[#0096c7] rounded-full"></div>
+                        </div>
+                        <p class="text-center text-sm font-semibold text-white">Feeling good: 75%</p>
+                    </div>
+                </div>
+                <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-white mb-4">Doctor Consultation</h3>
+                    <div class="flex flex-col md:flex-row items-center justify-between bg-black p-4 rounded-lg border border-gray-700">
+                        <div>
+                            <p class="text-sm text-gray-400 mb-2">Connect with a certified professional for a private session.</p>
+                            <span class="text-white text-lg font-bold">Just ₹99</span>
+                        </div>
+                        <button class="mt-4 md:mt-0 px-6 py-3 bg-[#0096c7] text-white font-semibold rounded-full flex-shrink-0">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg text-center">
+                    <div class="w-24 h-24 mx-auto rounded-full bg-gray-700 flex items-center justify-center text-5xl mb-4">
+                        👤
+                    </div>
+                    <h2 class="text-3xl font-bold text-white">Ayaan Sharma</h2>
+                    <p class="text-gray-400">Computer Science, IIT Delhi</p>
+                    <p class="text-gray-400 mt-2">Verified Alumni</p>
+                    <p class="text-sm text-[#0096c7] mt-4">"Building the next generation of full-stack applications with a focus on clean code and user experience."</p>
+                </div>
+                <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-white mb-4">Skills & Expertise</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-black text-[#0096c7] text-sm px-3 py-1 rounded-full border border-[#0096c7]">Python</span>
+                        <span class="bg-black text-[#0096c7] text-sm px-3 py-1 rounded-full border border-[#0096c7]">Web Dev</span>
+                        <span class="bg-black text-[#0096c7] text-sm px-3 py-1 rounded-full border border-[#0096c7]">Data Structures</span>
+                        <span class="bg-black text-[#0096c7] text-sm px-3 py-1 rounded-full border border-[#0096c7]">Machine Learning</span>
+                    </div>
+                </div>
+                <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold text-white mb-4">Projects</h3>
+                    <div class="space-y-4">
+                        <div class="bg-black p-4 rounded-lg border border-gray-700">
+                            <h4 class="font-semibold text-white">Project Nexus</h4>
+                            <p class="text-sm text-gray-400">A collaborative coding platform built with React and Node.js.</p>
+                        </div>
+                        <div class="bg-black p-4 rounded-lg border border-gray-700">
+                            <h4 class="font-semibold text-white">E-commerce Chatbot</h4>
+                            <p class="text-sm text-gray-400">A conversational bot to handle customer queries using NLP.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Networking Page -->
+        <section id="network-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-6">Find Your Network</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg text-center">
+                        <span class="text-5xl mb-4 block">👨‍💻</span>
+                        <h3 class="text-xl font-bold text-white">Priya Patel</h3>
+                        <p class="text-gray-400 text-sm">Web Dev | Final Year</p>
+                        <button class="mt-4 px-4 py-2 bg-[#0096c7] text-white rounded-full">Connect</button>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg text-center">
+                        <span class="text-5xl mb-4 block">👩‍🎓</span>
+                        <h3 class="text-xl font-bold text-white">Arjun Singh</h3>
+                        <p class="text-gray-400 text-sm">AI/ML | Alumni</p>
+                        <button class="mt-4 px-4 py-2 bg-[#0096c7] text-white rounded-full">Connect</button>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg text-center">
+                        <span class="text-5xl mb-4 block">🤝</span>
+                        <h3 class="text-xl font-bold text-white">Project Teams</h3>
+                        <p class="text-gray-400 text-sm">Find your next collaborator.</p>
+                        <button class="mt-4 px-4 py-2 bg-[#0096c7] text-white rounded-full">Join Group</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Learning Page -->
+        <section id="learning-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-6">Learning Hub</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-4">Tech Roadmaps</h3>
+                        <ul class="list-none space-y-3">
+                            <li class="bg-black p-4 rounded-lg flex justify-between items-center border border-gray-700">
+                                <div>
+                                    <h4 class="font-semibold text-white">Data Structures & Algorithms</h4>
+                                    <p class="text-sm text-gray-400">Essential for interviews.</p>
+                                </div>
+                                <span class="text-2xl text-[#0096c7]">→</span>
+                            </li>
+                            <li class="bg-black p-4 rounded-lg flex justify-between items-center border border-gray-700">
+                                <div>
+                                    <h4 class="font-semibold text-white">Web Development</h4>
+                                    <p class="text-sm text-gray-400">Full-Stack from beginner to expert.</p>
+                                </div>
+                                <span class="text-2xl text-[#0096c7]">→</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-4">Resource Library</h3>
+                        <ul class="list-none space-y-3">
+                            <li class="bg-black p-4 rounded-lg flex justify-between items-center border border-gray-700">
+                                <div>
+                                    <h4 class="font-semibold text-white">AI/ML Foundations</h4>
+                                    <p class="text-sm text-gray-400">Curated free articles and videos.</p>
+                                </div>
+                                <span class="text-2xl text-[#0096c7]">→</span>
+                            </li>
+                            <li class="bg-black p-4 rounded-lg flex justify-between items-center border border-gray-700">
+                                <div>
+                                    <h4 class="font-semibold text-white">Cloud Computing (AWS)</h4>
+                                    <p class="text-sm text-gray-400">Beginner-friendly guides.</p>
+                                </div>
+                                <span class="text-2xl text-[#0096c7]">→</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Internships Page -->
+        <section id="internships-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-6">Internship Marketplace</h2>
+                <div class="space-y-6">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-white">Software Dev Intern</h3>
+                            <span class="text-sm text-[#0096c7] font-semibold">Verified</span>
+                        </div>
+                        <p class="text-gray-400 mb-2">Company: TechSolutions Inc.</p>
+                        <p class="text-sm text-gray-400">Join our team to build scalable back-end services. Knowledge of Python and Django is a plus.</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-sm text-white font-bold">₹25,000/month</span>
+                            <button class="px-4 py-2 bg-[#0096c7] text-white rounded-full">Apply Now</button>
+                        </div>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-white">Micro-Internship: UI/UX Redesign</h3>
+                            <span class="text-sm text-[#0096c7] font-semibold">Verified</span>
+                        </div>
+                        <p class="text-gray-400 mb-2">Company: DesignStudio</p>
+                        <p class="text-sm text-gray-400">Redesign our mobile app interface. Short-term project (20 hours).</p>
+                        <div class="mt-4 flex justify-between items-center">
+                            <span class="text-sm text-white font-bold">₹5,000</span>
+                            <button class="px-4 py-2 bg-[#0096c7] text-white rounded-full">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Earning Page -->
+        <section id="earning-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-6">Your Earning Portal</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg text-center">
+                        <h3 class="text-xl font-bold mb-4">Book a 1:1 Session</h3>
+                        <p class="text-sm text-gray-400 mb-4">Need guidance? Book a paid, personalized session with an expert.</p>
+                        <button id="book-session-btn" class="px-6 py-3 bg-[#0096c7] text-white font-semibold rounded-full">Find a Mentor</button>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg text-center">
+                        <h3 class="text-xl font-bold mb-4">Offer 1:1 Guidance</h3>
+                        <p class="text-sm text-gray-400 mb-4">Share your knowledge and earn money by giving guidance to peers and juniors.</p>
+                        <button class="px-6 py-3 bg-[#0096c7] text-white font-semibold rounded-full">Become a Mentor</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Page -->
+        <section id="events-page" class="page-section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-6">Upcoming Guest Appearances</h2>
+                <div class="space-y-6">
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-24 h-24 bg-gray-800 rounded-lg flex items-center justify-center text-4xl flex-shrink-0">
+                            🎤
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-white mb-1">Fireside Chat with Startup Founder</h3>
+                            <p class="text-gray-400 mb-2">Guest: Mr. Alok Jain, Founder & CEO of InnovateX</p>
+                            <p class="text-sm text-gray-400">Get an inside look at the startup world and learn about raising capital and scaling a team.</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-white text-lg font-bold">₹199</p>
+                            <button class="mt-2 px-4 py-2 bg-[#0096c7] text-white rounded-full">Get Ticket</button>
+                        </div>
+                    </div>
+                    <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg flex flex-col md:flex-row items-center gap-6">
+                        <div class="w-24 h-24 bg-gray-800 rounded-lg flex items-center justify-center text-4xl flex-shrink-0">
+                            🎤
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-bold text-white mb-1">Masterclass: Building Your Personal Brand</h3>
+                            <p class="text-gray-400 mb-2">Guest: Ms. Tanya Singh, LinkedIn Top Voice</p>
+                            <p class="text-sm text-gray-400">A workshop on how to build a powerful online presence to attract opportunities.</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-white text-lg font-bold">₹299</p>
+                            <button class="mt-2 px-4 py-2 bg-[#0096c7] text-white rounded-full">Get Ticket</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <h2 class="text-3xl font-bold mb-6">Latest News</h2>
+                    <div class="space-y-6">
+                        <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                            <h3 class="text-xl font-bold text-white mb-1">CollabX Secures Seed Funding</h3>
+                            <p class="text-gray-400 text-sm mb-2">October 26, 2024</p>
+                            <p class="text-sm text-white">We are excited to announce a new round of funding to help us build a better platform for students.</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] p-6 rounded-lg shadow-lg">
+                            <h3 class="text-xl font-bold text-white mb-1">New Partnerships Announced</h3>
+                            <p class="text-gray-400 text-sm mb-2">October 20, 2024</p>
+                            <p class="text-sm text-white">CollabX partners with several leading startups to offer exclusive micro-internships to our community.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Booking Session (Hidden by default) -->
+    <div id="book-session-modal" class="fixed inset-0 bg-black bg-opacity-75 z-[100] hidden flex items-center justify-center">
+        <div class="bg-[#1a1a1a] p-8 rounded-lg shadow-lg w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-white">Book a Session</h3>
+                <button id="close-modal-btn" class="text-2xl text-gray-400 hover:text-white">&times;</button>
+            </div>
+            <p class="text-gray-400 mb-4">This is a prototype. In a live version, you would select a mentor, date, and time, and securely pay using Razorpay.</p>
+            <div class="text-center">
+                <button class="px-6 py-3 bg-[#0096c7] text-white font-semibold rounded-full w-full">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.page-section');
+            const networkingBtn = document.getElementById('networking-btn');
+            const profileBtn = document.getElementById('profile-btn');
+            const bookSessionBtn = document.getElementById('book-session-btn');
+            const bookSessionModal = document.getElementById('book-session-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            function showPage(pageId) {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(pageId + '-page').classList.add('active');
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    showPage(link.dataset.page);
+                });
+            });
+
+            networkingBtn.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                showPage(networkingBtn.dataset.page);
+            });
+
+            profileBtn.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                showPage('profile');
+            });
+
+            bookSessionBtn.addEventListener('click', () => {
+                bookSessionModal.classList.remove('hidden');
+                bookSessionModal.classList.add('flex');
+            });
+
+            closeModalBtn.addEventListener('click', () => {
+                bookSessionModal.classList.remove('flex');
+                bookSessionModal.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
